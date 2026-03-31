@@ -1,0 +1,431 @@
+{
+  "generated_at": "2026-03-31T00:00:00Z",
+  "groups": [
+    {
+      "id": "CORE-1",
+      "content": "<div class=\"row-label row-epic\"><span class=\"type-icon\">\u25c6</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-1\" target=\"_blank\" class=\"ticket-key\">CORE-1</a><span class=\"ticket-summary\">Mono Repo Migration</span><span class=\"badge badge-todo\">TO DO</span></div>",
+      "order": 0,
+      "className": "group-epic",
+      "showNested": true,
+      "nestedGroups": [
+        "CORE-8",
+        "CORE-9",
+        "CORE-10",
+        "CORE-18"
+      ]
+    },
+    {
+      "id": "CORE-8",
+      "content": "<div class=\"row-label row-task\"><span class=\"type-icon\">\u2610</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-8\" target=\"_blank\" class=\"ticket-key\">CORE-8</a><span class=\"ticket-summary\">Project Structure \u2014 Define Standards</span><span class=\"badge badge-overdue\">OVERDUE</span></div>",
+      "order": 1,
+      "className": "group-task",
+      "showNested": true
+    },
+    {
+      "id": "CORE-9",
+      "content": "<div class=\"row-label row-task\"><span class=\"type-icon\">\u2610</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-9\" target=\"_blank\" class=\"ticket-key\">CORE-9</a><span class=\"ticket-summary\">Architecture \u2014 RabbitMQ Reassessment</span><span class=\"badge badge-overdue\">OVERDUE</span></div>",
+      "order": 2,
+      "className": "group-task",
+      "showNested": true
+    },
+    {
+      "id": "CORE-10",
+      "content": "<div class=\"row-label row-task\"><span class=\"type-icon\">\u2610</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-10\" target=\"_blank\" class=\"ticket-key\">CORE-10</a><span class=\"ticket-summary\">Unit Tests \u2014 Coverage Strategy & Playwright</span><span class=\"badge badge-overdue\">OVERDUE</span></div>",
+      "order": 3,
+      "className": "group-task",
+      "showNested": true
+    },
+    {
+      "id": "CORE-18",
+      "content": "<div class=\"row-label row-task\"><span class=\"type-icon\">\u2610</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-18\" target=\"_blank\" class=\"ticket-key\">CORE-18</a><span class=\"ticket-summary\">Implement mono repo migration</span><span class=\"badge badge-inprogress\">IN PROGRESS</span></div>",
+      "order": 4,
+      "className": "group-task",
+      "showNested": true,
+      "nestedGroups": [
+        "CORE-39"
+      ]
+    },
+    {
+      "id": "CORE-39",
+      "content": "<div class=\"row-label row-subtask\"><span class=\"type-icon\">\u2b21</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-39\" target=\"_blank\" class=\"ticket-key\">CORE-39</a><span class=\"ticket-summary\">Github Teams / CODEOWNERS</span><span class=\"badge badge-todo\">TO DO</span></div>",
+      "order": 5,
+      "className": "group-subtask",
+      "showNested": true
+    },
+    {
+      "id": "CORE-4",
+      "content": "<div class=\"row-label row-epic\"><span class=\"type-icon\">\u25c6</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-4\" target=\"_blank\" class=\"ticket-key\">CORE-4</a><span class=\"ticket-summary\">Documentation \u2014 Architecture & Code Standards</span><span class=\"badge badge-todo\">TO DO</span></div>",
+      "order": 6,
+      "className": "group-epic",
+      "showNested": true,
+      "nestedGroups": [
+        "CORE-15",
+        "CORE-16",
+        "CORE-17"
+      ]
+    },
+    {
+      "id": "CORE-15",
+      "content": "<div class=\"row-label row-task\"><span class=\"type-icon\">\u2610</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-15\" target=\"_blank\" class=\"ticket-key\">CORE-15</a><span class=\"ticket-summary\">Decide where documentation lives</span><span class=\"badge badge-overdue\">OVERDUE</span></div>",
+      "order": 7,
+      "className": "group-task",
+      "showNested": true
+    },
+    {
+      "id": "CORE-16",
+      "content": "<div class=\"row-label row-task\"><span class=\"type-icon\">\u2610</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-16\" target=\"_blank\" class=\"ticket-key\">CORE-16</a><span class=\"ticket-summary\">Decide on code documentation standards</span><span class=\"badge badge-todo\">TO DO</span></div>",
+      "order": 8,
+      "className": "group-task",
+      "showNested": true
+    },
+    {
+      "id": "CORE-17",
+      "content": "<div class=\"row-label row-task\"><span class=\"type-icon\">\u2610</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-17\" target=\"_blank\" class=\"ticket-key\">CORE-17</a><span class=\"ticket-summary\">Create architecture landscape overview</span><span class=\"badge badge-todo\">TO DO</span></div>",
+      "order": 9,
+      "className": "group-task",
+      "showNested": true
+    },
+    {
+      "id": "CORE-5",
+      "content": "<div class=\"row-label row-epic\"><span class=\"type-icon\">\u25c6</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-5\" target=\"_blank\" class=\"ticket-key\">CORE-5</a><span class=\"ticket-summary\">Security \u2014 GitHub Advanced Security + Scanning</span><span class=\"badge badge-inprogress\">IN PROGRESS</span></div>",
+      "order": 10,
+      "className": "group-epic",
+      "showNested": true
+    },
+    {
+      "id": "CORE-14",
+      "content": "<div class=\"row-label row-epic\"><span class=\"type-icon\">\u25c6</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-14\" target=\"_blank\" class=\"ticket-key\">CORE-14</a><span class=\"ticket-summary\">Engineering Foundations & Ongoing</span><span class=\"badge badge-todo\">TO DO</span></div>",
+      "order": 11,
+      "className": "group-epic",
+      "showNested": true,
+      "nestedGroups": [
+        "CORE-11",
+        "CORE-12",
+        "CORE-13"
+      ]
+    },
+    {
+      "id": "CORE-11",
+      "content": "<div class=\"row-label row-task\"><span class=\"type-icon\">\u2610</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-11\" target=\"_blank\" class=\"ticket-key\">CORE-11</a><span class=\"ticket-summary\">Static Analysis \u2014 Full Roslyn Configuration</span><span class=\"badge badge-inprogress\">IN PROGRESS</span></div>",
+      "order": 12,
+      "className": "group-task",
+      "showNested": true
+    },
+    {
+      "id": "CORE-12",
+      "content": "<div class=\"row-label row-task\"><span class=\"type-icon\">\u2610</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-12\" target=\"_blank\" class=\"ticket-key\">CORE-12</a><span class=\"ticket-summary\">Logging \u2014 Define Standards</span><span class=\"badge badge-overdue\">OVERDUE</span></div>",
+      "order": 13,
+      "className": "group-task",
+      "showNested": true
+    },
+    {
+      "id": "CORE-13",
+      "content": "<div class=\"row-label row-task\"><span class=\"type-icon\">\u2610</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-13\" target=\"_blank\" class=\"ticket-key\">CORE-13</a><span class=\"ticket-summary\">LegacyLogging \u2014 Async via RabbitMQ</span><span class=\"badge badge-todo\">TO DO</span></div>",
+      "order": 14,
+      "className": "group-task",
+      "showNested": true
+    },
+    {
+      "id": "CORE-2",
+      "content": "<div class=\"row-label row-epic\"><span class=\"type-icon\">\u25c6</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-2\" target=\"_blank\" class=\"ticket-key\">CORE-2</a><span class=\"ticket-summary\">No Backend for Frontend \u2014 API Split</span><span class=\"badge badge-todo\">TO DO</span></div>",
+      "order": 15,
+      "className": "group-epic",
+      "showNested": true
+    },
+    {
+      "id": "CORE-3",
+      "content": "<div class=\"row-label row-epic\"><span class=\"type-icon\">\u25c6</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-3\" target=\"_blank\" class=\"ticket-key\">CORE-3</a><span class=\"ticket-summary\">Custom Authorization \u2014 Auth0 RBAC Migration</span><span class=\"badge badge-todo\">TO DO</span></div>",
+      "order": 16,
+      "className": "group-epic",
+      "showNested": true
+    },
+    {
+      "id": "CORE-35",
+      "content": "<div class=\"row-label row-task\"><span class=\"type-icon\">\u2610</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-35\" target=\"_blank\" class=\"ticket-key\">CORE-35</a><span class=\"ticket-summary\">Enable Dependabot on all repositories</span><span class=\"badge badge-inprogress\">IN PROGRESS</span></div>",
+      "order": 17,
+      "className": "group-task",
+      "showNested": true
+    },
+    {
+      "id": "CORE-40",
+      "content": "<div class=\"row-label row-task\"><span class=\"type-icon\">\u2610</span><a href=\"https://cloudfactorydk.atlassian.net/browse/CORE-40\" target=\"_blank\" class=\"ticket-key\">CORE-40</a><span class=\"ticket-summary\">Triage and remediate 927 open Dependabot alerts</span><span class=\"badge badge-todo\">TO DO</span></div>",
+      "order": 18,
+      "className": "group-task",
+      "showNested": true
+    },
+    {
+      "id": "plt-header",
+      "content": "<div class=\"row-label row-section-header\">\u25c8 LINKED PLT TICKETS</div>",
+      "order": 19,
+      "className": "group-section-header",
+      "nestedGroups": [
+        "PLT-6076",
+        "PLT-5551",
+        "PLT-5887",
+        "PLT-5902"
+      ],
+      "showNested": true
+    },
+    {
+      "id": "PLT-6076",
+      "content": "<div class=\"row-label row-epic\"><span class=\"type-icon\">\u25c6</span><a href=\"https://cloudfactorydk.atlassian.net/browse/PLT-6076\" target=\"_blank\" class=\"ticket-key\">PLT-6076</a><span class=\"ticket-summary\">GitHub Advanced Security implementation</span><span class=\"badge badge-inprogress\">IN PROGRESS</span></div>",
+      "order": 20,
+      "className": "group-plt",
+      "showNested": true
+    },
+    {
+      "id": "PLT-5551",
+      "content": "<div class=\"row-label row-task\"><span class=\"type-icon\">\u2610</span><a href=\"https://cloudfactorydk.atlassian.net/browse/PLT-5551\" target=\"_blank\" class=\"ticket-key\">PLT-5551</a><span class=\"ticket-summary\">Static code analysis</span><span class=\"badge badge-done\">DONE</span></div>",
+      "order": 21,
+      "className": "group-plt",
+      "showNested": true
+    },
+    {
+      "id": "PLT-5887",
+      "content": "<div class=\"row-label row-task\"><span class=\"type-icon\">\u2610</span><a href=\"https://cloudfactorydk.atlassian.net/browse/PLT-5887\" target=\"_blank\" class=\"ticket-key\">PLT-5887</a><span class=\"ticket-summary\">Decouple CF.SDK.LegacyLogging from synchronous SQL inserts</span><span class=\"badge badge-todo\">TO DO</span></div>",
+      "order": 22,
+      "className": "group-plt",
+      "showNested": true
+    },
+    {
+      "id": "PLT-5902",
+      "content": "<div class=\"row-label row-task\"><span class=\"type-icon\">\u2610</span><a href=\"https://cloudfactorydk.atlassian.net/browse/PLT-5902\" target=\"_blank\" class=\"ticket-key\">PLT-5902</a><span class=\"ticket-summary\">Spike: Automated Architecture Map for CF.* Services</span><span class=\"badge badge-blocked\">BLOCKED</span></div>",
+      "order": 23,
+      "className": "group-plt",
+      "showNested": true
+    }
+  ],
+  "items": [
+    {
+      "id": "item-CORE-1",
+      "group": "CORE-1",
+      "content": "<span class=\"bar-label\">CORE-1</span>",
+      "start": "2026-02-10",
+      "className": "bar-todo",
+      "title": "CORE-1: Mono Repo Migration\nStatus: To Do\nDue: 2026-06-30\nLinked PLT: \u2014",
+      "end": "2026-06-30",
+      "type": "range"
+    },
+    {
+      "id": "item-CORE-8",
+      "group": "CORE-8",
+      "content": "<span class=\"bar-label\">CORE-8</span>",
+      "start": "2026-02-10",
+      "className": "bar-overdue",
+      "title": "CORE-8: Project Structure \u2014 Define Standards\nStatus: To Do\nDue: 2026-03-15\nLinked PLT: \u2014",
+      "end": "2026-03-15",
+      "type": "range"
+    },
+    {
+      "id": "item-CORE-9",
+      "group": "CORE-9",
+      "content": "<span class=\"bar-label\">CORE-9</span>",
+      "start": "2026-02-10",
+      "className": "bar-overdue",
+      "title": "CORE-9: Architecture \u2014 RabbitMQ Reassessment\nStatus: To Do\nDue: 2026-03-15\nLinked PLT: \u2014",
+      "end": "2026-03-15",
+      "type": "range"
+    },
+    {
+      "id": "item-CORE-10",
+      "group": "CORE-10",
+      "content": "<span class=\"bar-label\">CORE-10</span>",
+      "start": "2026-02-10",
+      "className": "bar-overdue",
+      "title": "CORE-10: Unit Tests \u2014 Coverage Strategy & Playwright\nStatus: To Do\nDue: 2026-03-15\nLinked PLT: \u2014",
+      "end": "2026-03-15",
+      "type": "range"
+    },
+    {
+      "id": "item-CORE-18",
+      "group": "CORE-18",
+      "content": "<span class=\"bar-label\">CORE-18</span>",
+      "start": "2026-02-10",
+      "className": "bar-inprogress",
+      "title": "CORE-18: Implement mono repo migration\nStatus: In Progress\nDue: 2026-06-30\nLinked PLT: \u2014",
+      "end": "2026-06-30",
+      "type": "range"
+    },
+    {
+      "id": "item-CORE-39",
+      "group": "CORE-39",
+      "content": "<span class=\"bar-label\">CORE-39</span>",
+      "start": "2026-03-12",
+      "className": "bar-todo",
+      "title": "CORE-39: Github Teams / CODEOWNERS\nStatus: To Do\nDue: No due date\nLinked PLT: \u2014",
+      "type": "point"
+    },
+    {
+      "id": "item-CORE-4",
+      "group": "CORE-4",
+      "content": "<span class=\"bar-label\">CORE-4</span>",
+      "start": "2026-02-10",
+      "className": "bar-todo",
+      "title": "CORE-4: Documentation \u2014 Architecture & Code Standards\nStatus: To Do\nDue: 2026-09-30\nLinked PLT: \u2014",
+      "end": "2026-09-30",
+      "type": "range"
+    },
+    {
+      "id": "item-CORE-15",
+      "group": "CORE-15",
+      "content": "<span class=\"bar-label\">CORE-15</span>",
+      "start": "2026-02-10",
+      "className": "bar-overdue",
+      "title": "CORE-15: Decide where documentation lives\nStatus: To Do\nDue: 2026-03-18\nLinked PLT: \u2014",
+      "end": "2026-03-18",
+      "type": "range"
+    },
+    {
+      "id": "item-CORE-16",
+      "group": "CORE-16",
+      "content": "<span class=\"bar-label\">CORE-16</span>",
+      "start": "2026-02-10",
+      "className": "bar-todo",
+      "title": "CORE-16: Decide on code documentation standards\nStatus: To Do\nDue: 2026-04-01\nLinked PLT: \u2014",
+      "end": "2026-04-01",
+      "type": "range"
+    },
+    {
+      "id": "item-CORE-17",
+      "group": "CORE-17",
+      "content": "<span class=\"bar-label\">CORE-17</span>",
+      "start": "2026-02-10",
+      "className": "bar-todo",
+      "title": "CORE-17: Create architecture landscape overview\nStatus: To Do\nDue: 2026-09-30\nLinked PLT: PLT-5902",
+      "end": "2026-09-30",
+      "type": "range"
+    },
+    {
+      "id": "item-CORE-5",
+      "group": "CORE-5",
+      "content": "<span class=\"bar-label\">CORE-5</span>",
+      "start": "2026-02-10",
+      "className": "bar-inprogress",
+      "title": "CORE-5: Security \u2014 GitHub Advanced Security + Scanning\nStatus: In Progress\nDue: 2026-04-22\nLinked PLT: PLT-6076",
+      "end": "2026-04-22",
+      "type": "range"
+    },
+    {
+      "id": "item-CORE-14",
+      "group": "CORE-14",
+      "content": "<span class=\"bar-label\">CORE-14</span>",
+      "start": "2026-02-10",
+      "className": "bar-todo",
+      "title": "CORE-14: Engineering Foundations & Ongoing\nStatus: To Do\nDue: 2026-10-01\nLinked PLT: \u2014",
+      "end": "2026-10-01",
+      "type": "range"
+    },
+    {
+      "id": "item-CORE-11",
+      "group": "CORE-11",
+      "content": "<span class=\"bar-label\">CORE-11</span>",
+      "start": "2026-02-10",
+      "className": "bar-inprogress",
+      "title": "CORE-11: Static Analysis \u2014 Full Roslyn Configuration\nStatus: In Progress\nDue: 2026-04-22\nLinked PLT: PLT-5551",
+      "end": "2026-04-22",
+      "type": "range"
+    },
+    {
+      "id": "item-CORE-12",
+      "group": "CORE-12",
+      "content": "<span class=\"bar-label\">CORE-12</span>",
+      "start": "2026-02-10",
+      "className": "bar-overdue",
+      "title": "CORE-12: Logging \u2014 Define Standards\nStatus: To Do\nDue: 2026-03-15\nLinked PLT: \u2014",
+      "end": "2026-03-15",
+      "type": "range"
+    },
+    {
+      "id": "item-CORE-13",
+      "group": "CORE-13",
+      "content": "<span class=\"bar-label\">CORE-13</span>",
+      "start": "2026-02-10",
+      "className": "bar-todo",
+      "title": "CORE-13: LegacyLogging \u2014 Async via RabbitMQ\nStatus: To Do\nDue: 2026-04-30\nLinked PLT: PLT-5887",
+      "end": "2026-04-30",
+      "type": "range"
+    },
+    {
+      "id": "item-CORE-2",
+      "group": "CORE-2",
+      "content": "<span class=\"bar-label\">CORE-2</span>",
+      "start": "2026-02-10",
+      "className": "bar-todo",
+      "title": "CORE-2: No Backend for Frontend \u2014 API Split\nStatus: To Do\nDue: 2026-06-30\nLinked PLT: \u2014",
+      "end": "2026-06-30",
+      "type": "range"
+    },
+    {
+      "id": "item-CORE-3",
+      "group": "CORE-3",
+      "content": "<span class=\"bar-label\">CORE-3</span>",
+      "start": "2026-02-10",
+      "className": "bar-todo",
+      "title": "CORE-3: Custom Authorization \u2014 Auth0 RBAC Migration\nStatus: To Do\nDue: 2026-09-30\nLinked PLT: \u2014",
+      "end": "2026-09-30",
+      "type": "range"
+    },
+    {
+      "id": "item-CORE-35",
+      "group": "CORE-35",
+      "content": "<span class=\"bar-label\">CORE-35</span>",
+      "start": "2026-02-26",
+      "className": "bar-inprogress",
+      "title": "CORE-35: Enable Dependabot on all repositories\nStatus: In Progress\nDue: 2026-04-22\nLinked PLT: PLT-6076",
+      "end": "2026-04-22",
+      "type": "range"
+    },
+    {
+      "id": "item-CORE-40",
+      "group": "CORE-40",
+      "content": "<span class=\"bar-label\">CORE-40</span>",
+      "start": "2026-03-28",
+      "className": "bar-todo",
+      "title": "CORE-40: Triage and remediate 927 open Dependabot alerts\nStatus: To Do\nDue: No due date\nLinked PLT: \u2014",
+      "type": "point"
+    },
+    {
+      "id": "item-PLT-6076",
+      "group": "PLT-6076",
+      "content": "<span class=\"bar-label\">PLT-6076</span>",
+      "start": "2026-02-26",
+      "className": "bar-inprogress bar-plt",
+      "title": "PLT-6076: GitHub Advanced Security implementation\nStatus: In Progress\nDue: 2026-04-22",
+      "end": "2026-04-22",
+      "type": "range"
+    },
+    {
+      "id": "item-PLT-5551",
+      "group": "PLT-5551",
+      "content": "<span class=\"bar-label\">PLT-5551</span>",
+      "start": "2025-12-01",
+      "className": "bar-done bar-plt",
+      "title": "PLT-5551: Static code analysis\nStatus: Done\nDue: No due date",
+      "type": "point"
+    },
+    {
+      "id": "item-PLT-5887",
+      "group": "PLT-5887",
+      "content": "<span class=\"bar-label\">PLT-5887</span>",
+      "start": "2026-01-15",
+      "className": "bar-todo bar-plt",
+      "title": "PLT-5887: Decouple CF.SDK.LegacyLogging from synchronous SQL inserts\nStatus: To Do\nDue: No due date",
+      "type": "point"
+    },
+    {
+      "id": "item-PLT-5902",
+      "group": "PLT-5902",
+      "content": "<span class=\"bar-label\">PLT-5902</span>",
+      "start": "2026-01-20",
+      "className": "bar-blocked bar-plt",
+      "title": "PLT-5902: Spike: Automated Architecture Map for CF.* Services\nStatus: Blocked\nDue: No due date",
+      "type": "point"
+    }
+  ],
+  "meta": {
+    "total_core": 19,
+    "total_linked_plt": 4,
+    "overdue": 5,
+    "in_progress": 4
+  }
+}

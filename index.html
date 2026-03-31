@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CORE Engineering — Gantt Timeline</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-timeline/8.3.1/vis-timeline-graph2d.min.css">
+  <style>
+    :root {
+      --bg:        #1d2125;
+      --surface:   #22272b;
+      --border:    #2c333a;
+      --text:      #b6c2cf;
+      --text-muted:#8c9bab;
+      --text-dim:  #596773;
+      --accent:    #579dff;
+      --purple:    #6554c0;
+      --purple-lt: #8878dd;
+      --red:       #f15b50;
+      --green:     #22a06b;
+      --orange:    #e2812d;
+      --yellow:    #e2b203;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── Header ───────────────────────────────────────────── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .header-meta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stat-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .stat-dot.inprogress { background: var(--purple); }
+    .stat-dot.overdue    { background: var(--red); }
+    .stat-dot.todo       { background: var(--text-dim); }
+    .stat-dot.plt        { background: #9c8ae0; }
+
+    .updated {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    /* ── Timeline container ───────────────────────────────── */
+    #gantt {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* ── vis-timeline dark theme overrides ───────────────── */
+    .vis-timeline {
+      border: none;
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    /* Left panel (groups) */
+    .vis-labelset .vis-label {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 0;
+    }
+
+    .vis-labelset .vis-label.vis-selected {
+      background: #2c3540;
+    }
+
+    .vis-labelset .vis-label .vis-inner {
+      padding: 0;
+      width: 100%;
+    }
+
+    /* Right panel (timeline) */
+    .vis-panel.vis-center,
+    .vis-panel.vis-left,
+    .vis-panel.vis-right {
+      border-color: var(--border);
+    }
+
+    .vis-content {
+      background: var(--bg);
+    }
+
+    /* Grid lines */
+    .vis-time-axis .vis-grid.vis-major {
+      border-color: var(--border);
+    }
+    .vis-time-axis .vis-grid.vis-minor {
+      border-color: rgba(44, 51, 58, 0.5);
+    }
+
+    /* Time axis labels */
+    .vis-time-axis .vis-text {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+    .vis-time-axis .vis-text.vis-major {
+      color: var(--text);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* Group rows in timeline (background alternating) */
+    .vis-group {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .vis-group:nth-child(even) {
+      background: rgba(34, 39, 43, 0.5);
+    }
+
+    /* Today line */
+    .vis-current-time {
+      background: var(--accent);
+      width: 2px;
+    }
+
+    /* Nested group toggle arrows */
+    .vis-label.vis-nesting-group:before {
+      color: var(--text-muted);
+    }
+
+    /* ── Row label (group content) ───────────────────────── */
+    .row-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px 6px 10px;
+      height: 34px;
+      overflow: hidden;
+      white-space: nowrap;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .row-epic {
+      padding-left: 10px;
+      background: rgba(101, 84, 192, 0.06);
+    }
+
+    .row-subtask {
+      padding-left: 32px;
+    }
+
+    .row-plt {
+      padding-left: 10px;
+      background: rgba(156, 138, 224, 0.06);
+    }
+
+    .row-section-header {
+      padding-left: 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(44, 51, 58, 0.4);
+    }
+
+    .type-icon {
+      font-size: 10px;
+      flex-shrink: 0;
+      color: var(--purple-lt);
+    }
+
+    .row-epic .type-icon { color: var(--purple); }
+    .row-plt .type-icon  { color: #9c8ae0; }
+
+    .ticket-key {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      flex-shrink: 0;
+      font-size: 12px;
+    }
+    .ticket-key:hover { text-decoration: underline; }
+
+    .ticket-summary {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+    }
+
+    /* Status badges */
+    .badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-todo       { background: #2c3540; color: var(--text-muted); }
+    .badge-inprogress { background: #0c2f6e; color: #579dff; }
+    .badge-done       { background: #164b35; color: #4bce97; }
+    .badge-blocked    { background: #4b2900; color: #f5a623; }
+    .badge-overdue    { background: #4b1a1a; color: #f87168; }
+
+    /* ── Timeline bars (items) ───────────────────────────── */
+    .vis-item {
+      border-radius: 3px;
+      border: none;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .vis-item.vis-range {
+      height: 22px;
+      line-height: 22px;
+    }
+
+    .vis-item .vis-item-content {
+      padding: 0 8px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .vis-item.vis-selected {
+      outline: 2px solid rgba(87, 157, 255, 0.6);
+    }
+
+    /* Bar colors */
+    .vis-item.bar-todo {
+      background: #6554c0;
+      color: #fff;
+    }
+    .vis-item.bar-inprogress {
+      background: linear-gradient(90deg, #6554c0, #8878dd);
+      color: #fff;
+    }
+    .vis-item.bar-overdue {
+      background: #ae2e24;
+      color: #fff;
+    }
+    .vis-item.bar-done {
+      background: #216e4e;
+      color: #fff;
+    }
+    .vis-item.bar-blocked {
+      background: #974f0c;
+      color: #fff;
+    }
+    .vis-item.bar-plt {
+      opacity: 0.85;
+      background: #5e4db2;
+      background: repeating-linear-gradient(
+        -45deg,
+        #5e4db2,
+        #5e4db2 4px,
+        #4c3f9a 4px,
+        #4c3f9a 8px
+      );
+    }
+    .vis-item.bar-inprogress.bar-plt {
+      background: repeating-linear-gradient(
+        -45deg,
+        #5e4db2,
+        #5e4db2 4px,
+        #4c3f9a 4px,
+        #4c3f9a 8px
+      );
+    }
+    .vis-item.bar-done.bar-plt {
+      background: repeating-linear-gradient(
+        -45deg,
+        #216e4e,
+        #216e4e 4px,
+        #1a5940 4px,
+        #1a5940 8px
+      );
+    }
+
+    /* Point items (no due date) */
+    .vis-item.vis-point .vis-item-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid #6554c0;
+      background: var(--bg);
+    }
+
+    .vis-item.bar-overdue.vis-point .vis-item-dot {
+      border-color: #ae2e24;
+    }
+
+    .bar-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.9);
+      font-weight: 500;
+    }
+
+    /* ── Tooltip ─────────────────────────────────────────── */
+    .vis-tooltip {
+      background: #2c3540 !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text) !important;
+      font-size: 12px !important;
+      border-radius: 4px !important;
+      white-space: pre-line !important;
+      padding: 8px 10px !important;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
+    }
+
+    /* ── Epic group rows (taller) ─────────────────────────── */
+    .vis-label.group-epic > .vis-inner > .row-label {
+      height: 36px;
+    }
+
+    .vis-label.group-section-header {
+      background: rgba(44, 51, 58, 0.5) !important;
+    }
+
+    /* ── Loading state ───────────────────────────────────── */
+    #loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: var(--text-muted);
+      font-size: 14px;
+      gap: 10px;
+    }
+
+    .spinner {
+      width: 20px; height: 20px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #error {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: var(--red);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>☰ CORE Engineering — Timeline</h1>
+  <div class="header-meta" id="header-meta">
+    <span class="stat"><span class="stat-dot inprogress"></span><span id="stat-inprogress">—</span> In Progress</span>
+    <span class="stat"><span class="stat-dot overdue"></span><span id="stat-overdue">—</span> Overdue</span>
+    <span class="stat"><span class="stat-dot todo"></span><span id="stat-todo">—</span> To Do</span>
+    <span class="stat"><span class="stat-dot plt"></span><span id="stat-plt">—</span> Linked PLT</span>
+  </div>
+  <span class="updated" id="updated-label">Loading…</span>
+</header>
+
+<div id="gantt">
+  <div id="loading"><div class="spinner"></div> Loading timeline…</div>
+  <div id="error">Failed to load data. Make sure gantt-data.json is available.</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vis-timeline/8.3.1/vis-timeline-graph2d.min.js"></script>
+<script>
+  fetch('./gantt-data.json')
+    .then(r => {
+      if (!r.ok) throw new Error(r.statusText);
+      return r.json();
+    })
+    .then(initGantt)
+    .catch(err => {
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('error').style.display = 'flex';
+      console.error(err);
+    });
+
+  function initGantt(data) {
+    document.getElementById('loading').style.display = 'none';
+
+    // Header stats
+    const m = data.meta || {};
+    document.getElementById('stat-inprogress').textContent = m.in_progress ?? '—';
+    document.getElementById('stat-overdue').textContent    = m.overdue ?? '—';
+    document.getElementById('stat-todo').textContent       = m.total_core
+      ? (m.total_core - (m.in_progress ?? 0) - (m.done ?? 0)) : '—';
+    document.getElementById('stat-plt').textContent        = m.total_linked_plt ?? '—';
+
+    if (data.generated_at) {
+      const d = new Date(data.generated_at);
+      document.getElementById('updated-label').textContent =
+        'Updated ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    const groups = new vis.DataSet(data.groups);
+    const items  = new vis.DataSet(data.items);
+
+    const container = document.getElementById('gantt');
+
+    const options = {
+      orientation:      { axis: 'top' },
+      start:            '2026-01-20',
+      end:              '2026-11-15',
+      showCurrentTime:  true,
+      moveable:         true,
+      zoomable:         true,
+      stack:            false,
+      selectable:       true,
+      groupHeightMode:  'fixed',
+      itemsAlwaysDraggable: false,
+      editable:         false,
+      margin:           { item: { horizontal: 2, vertical: 4 }, axis: 8 },
+      groupOrder:       (a, b) => (a.order || 0) - (b.order || 0),
+      height:           '100%',
+      minHeight:        200,
+      groupTemplate: function(group) {
+        const div = document.createElement('div');
+        div.innerHTML = group.content;
+        return div;
+      },
+      tooltip: {
+        followMouse: true,
+        overflowMethod: 'cap',
+      },
+      format: {
+        minorLabels: {
+          month: 'MMM',
+          week: 'D',
+        },
+        majorLabels: {
+          month: 'MMMM YYYY',
+          week: 'MMMM YYYY',
+        },
+      },
+      timeAxis: { scale: 'month', step: 1 },
+      zoomMin: 1000 * 60 * 60 * 24 * 30,   // min 30 days
+      zoomMax: 1000 * 60 * 60 * 24 * 365 * 2,
+    };
+
+    const timeline = new vis.Timeline(container, items, groups, options);
+
+    // Open Jira on double-click
+    timeline.on('doubleClick', function(props) {
+      if (props.item) {
+        const key = props.item.replace('item-', '');
+        window.open('https://cloudfactorydk.atlassian.net/browse/' + key, '_blank');
+      }
+    });
+  }
+</script>
+</body>
+</html>
